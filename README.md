@@ -1,6 +1,6 @@
 # PITL — Planning in the Loop
 
-소개·다운로드 페이지는 [ndkkdn.github.io/pitl](https://ndkkdn.github.io/pitl/), 앱 화면(Demo)은 [ndkkdn.github.io/pitl/demo.html](https://ndkkdn.github.io/pitl/demo.html)에 있고, 기획을 실제로 생성하는 일은 **내 컴퓨터에서 돌아가는 로컬 서버**(`localhost:7878`)가 합니다. 서버가 꺼져 있으면 웹 화면에 아래 오류가 뜹니다.
+기획을 실제로 생성하는 일은 **내 컴퓨터에서 돌아가는 로컬 서버**(`localhost:7878`)가 합니다. 서버가 꺼져 있으면 웹 화면에 아래 오류가 뜹니다.
 
 > 로컬 PITL 서버(localhost:7878)에 연결되지 않았습니다.
 
