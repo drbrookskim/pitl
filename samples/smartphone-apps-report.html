@@ -106,7 +106,30 @@
             nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; }
             nav.toc a { flex-shrink: 0; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text-secondary); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); }
             nav.toc a:hover, nav.toc a:focus-visible { color: var(--text-primary); border-color: var(--accent-neon); }
-            .doc { margin: 28px 0; padding: 28px clamp(18px, 3vw, 36px); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; scroll-margin-top: 64px; }
+            html { scroll-behavior: smooth; }
+            .report-layout { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+            .side-toc { display: none; }
+            .report-main { min-width: 0; }
+            @media (min-width: 1040px) {
+                nav.toc { display: none; }
+                .report-layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 20px; }
+                .side-toc { display: block; position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; padding: 18px 14px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; scrollbar-width: thin; }
+                .report-main .doc:first-child { margin-top: 0; }
+            }
+            .side-toc-head { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-neon); margin: 0 0 12px 10px; }
+            .side-toc-list, .side-toc-sub { list-style: none; margin: 0; padding: 0; }
+            .side-toc-item + .side-toc-item { margin-top: 6px; }
+            .side-toc-link { display: block; padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--text-primary); text-decoration: none; transition: background .15s, color .15s; }
+            .side-toc-link:hover { background: rgba(var(--accent-rgb), 0.08); color: var(--accent-neon); }
+            .side-toc-link.active { background: rgba(var(--accent-rgb), 0.14); color: var(--accent-neon); }
+            .side-toc-sub { margin: 2px 0 4px 10px; padding-left: 10px; border-left: 1px solid var(--border-color); }
+            .side-toc-sub a { display: block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--text-secondary); text-decoration: none; transition: color .15s, background .15s; }
+            .side-toc-sub a:hover { color: var(--text-primary); background: rgba(var(--accent-rgb), 0.06); }
+            .side-toc-sub a.active { color: var(--accent-neon); font-weight: 700; }
+            .back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font: 700 12px/1 inherit; letter-spacing: 0.04em; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease, border-color .15s, background .15s; }
+            .back-to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+            .back-to-top:hover { border-color: var(--accent-neon); color: var(--accent-neon); transform: translateY(-2px); }
+            .doc { margin: 28px 0; padding: 28px clamp(18px, 3vw, 36px); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; scroll-margin-top: 24px; }
             .doc > h2 { display: flex; align-items: center; gap: 10px; font-size: 22px; margin: 0 0 4px; }
             .doc > h2::before { content: ''; width: 6px; height: 22px; border-radius: 3px; background: var(--cta-gradient); }
             .doc-time { font-size: 12px; color: var(--text-muted); margin: 0 0 18px; }
@@ -135,7 +158,7 @@
     <div class="meta"><span class="chip">2026-11-07</span><span class="chip">9개 문서</span><span class="chip">총 분석 소요 34분 26초</span></div>
 </div></header>
 <nav class="toc" aria-label="문서 목차"><div class="wrap"><a href="#1pager">1-Pager 비즈니스 요약</a><a href="#threec">3C 환경 분석</a><a href="#swot">SWOT · TOWS 전략</a><a href="#stp">STP 타깃 포지셔닝</a><a href="#mece">MECE · RICE 구조화</a><a href="#prd">PRD 요구사항 명세</a><a href="#wireframe">와이어프레임 3안</a><a href="#audit">QA 정합성 감사</a><a href="#prototype">서비스 UX 프로토타입</a><a href="#timings">소요시간</a></div></nav>
-<main class="wrap"><section class="doc" id="1pager"><h2>1-Pager 비즈니스 요약</h2><p class="doc-time">분석 소요 1분 58초</p><div class="markdown-body"><h2>0. 성찰적 기획 인사이트 (Reflective Insight)</h2>
+<div class="report-layout"><aside class="side-toc" aria-label="전체 목차"><div class="side-toc-head">전체 목차</div><ul class="side-toc-list" id="side-toc-list"></ul></aside><main class="report-main"><section class="doc" id="1pager"><h2>1-Pager 비즈니스 요약</h2><p class="doc-time">분석 소요 1분 58초</p><div class="markdown-body"><h2>0. 성찰적 기획 인사이트 (Reflective Insight)</h2>
 <p>지하철 한 칸을 둘러보면 대부분이 스마트폰을 보고 있습니다. 그런데 그들이 여는 앱은 메신저, 영상, 쇼핑, 금융처럼 몇 개 되지 않습니다. 폰에 깔린 앱이 여든 개라면 그중 일흔 개는 홈 화면에 아이콘으로만 남아 있습니다. 그래서 이 기획서는 "앱이 사라질까"를 묻지 않고, "사람들은 어떤 일에서 화면을 원하고, 어떤 일에서 결과만 원하는가"를 묻습니다. 앱이 사라지느냐는 질문은 결국 사람이 무엇을 직접 하고 싶어 하고 무엇을 맡기고 싶어 하는지에 대한 질문입니다.</p>
 <h2>1. 프로젝트 한 줄 요약 (핵심 메시지)</h2>
 <p><strong>"앱은 사라지지 않는다. 앱의 화면이 사라진다. 신뢰·권한·결제를 담는 그릇으로서 앱은 남고, 사용자가 찾아가던 방문지로서 앱은 줄어든다."</strong></p>
@@ -8361,7 +8384,8 @@ route();
                 <tr><td>1-Pager 비즈니스 요약</td><td>1분 58초</td></tr><tr><td>3C 환경 분석</td><td>2분 55초</td></tr><tr><td>SWOT · TOWS 전략</td><td>1분 24초</td></tr><tr><td>STP 타깃 포지셔닝</td><td>2분 10초</td></tr><tr><td>MECE · RICE 구조화</td><td>2분 20초</td></tr><tr><td>PRD 요구사항 명세</td><td>6분 31초</td></tr><tr><td>와이어프레임 3안</td><td>5분 16초</td></tr><tr><td>QA 정합성 감사</td><td>5분 24초</td></tr><tr><td>서비스 UX 프로토타입</td><td>6분 27초</td></tr>
                 <tr><td><b>합계 (중간 검토 대기 제외)</b></td><td><b>34분 26초</b></td></tr>
                 
-                </tbody></table></div></div></section></main>
+                </tbody></table></div></div></section></main></div>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="맨 위로 이동" title="맨 위로"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>TOP</span></button>
 <footer class="wrap">Planning-in-the-Loop가 자동 생성한 기획서입니다. 시장 규모·점수 등 수치는 모델 추정치를 포함합니다.</footer>
 <script>
 const VIZ_LABELS = {"show":"표로 보기","hide":"표 숨기기"};
@@ -8384,6 +8408,71 @@ function toggleVizTable(btn) {
     addEventListener('pointerout', e => { const el = find(e); if (el && !el.contains(e.relatedTarget)) tip.hidden = true; });
     addEventListener('focusin', e => { const el = find(e); if (el) { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); } });
     addEventListener('focusout', () => { tip.hidden = true; });
+})();
+(() => {
+    const list = document.getElementById('side-toc-list');
+    const docs = document.querySelectorAll('.report-main > section.doc[id]');
+    if (list && docs.length) {
+        const allLinks = [];
+        const targets = [];
+        docs.forEach(sec => {
+            const titleEl = sec.querySelector(':scope > h2');
+            if (!titleEl) return;
+            const li = document.createElement('li');
+            li.className = 'side-toc-item';
+            const a = document.createElement('a');
+            a.className = 'side-toc-link';
+            a.href = '#' + sec.id;
+            a.textContent = titleEl.textContent.trim();
+            li.appendChild(a);
+            allLinks.push(a);
+            targets.push({ el: sec, link: a });
+
+            const subHeadings = sec.querySelectorAll('.markdown-body h2');
+            if (subHeadings.length) {
+                const subUl = document.createElement('ul');
+                subUl.className = 'side-toc-sub';
+                subHeadings.forEach((h, idx) => {
+                    const text = h.textContent.trim();
+                    if (!text || text === '시각화 데이터 (필수)') return;
+                    if (!h.id) h.id = `${sec.id}-sub-${idx + 1}`;
+                    h.style.scrollMarginTop = '20px';
+                    const subLi = document.createElement('li');
+                    const subA = document.createElement('a');
+                    subA.href = '#' + h.id;
+                    subA.textContent = text;
+                    subLi.appendChild(subA);
+                    subUl.appendChild(subLi);
+                    allLinks.push(subA);
+                    targets.push({ el: h, link: subA });
+                });
+                if (subUl.children.length) li.appendChild(subUl);
+            }
+            list.appendChild(li);
+        });
+
+        const setActive = link => {
+            allLinks.forEach(l => l.classList.toggle('active', l === link));
+        };
+        if ('IntersectionObserver' in window && targets.length) {
+            const io = new IntersectionObserver(entries => {
+                const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                if (visible.length) {
+                    const hit = targets.find(t => t.el === visible[0].target);
+                    if (hit) setActive(hit.link);
+                }
+            }, { rootMargin: '-12% 0px -72% 0px' });
+            targets.forEach(t => io.observe(t.el));
+        }
+    }
+
+    const topBtn = document.getElementById('back-to-top');
+    if (topBtn) {
+        const syncTop = () => topBtn.classList.toggle('show', window.scrollY > 260);
+        window.addEventListener('scroll', syncTop, { passive: true });
+        syncTop();
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
 })();
 </script>
 </body>
