@@ -201,11 +201,14 @@
     const clamp01 = x => Math.min(1, Math.max(0, x));
 
     let W = 0, H = 0, colors = [], muted = '#888', textColor = '#222';
-    function readTheme() { // 화면 사진은 다크 테마로 찍었으므로 흰색 고정
-        colors = COLOR_VARS.map(() => '#FFFFFF');
-        textColor = '#FFFFFF';
-        muted = 'rgba(255, 255, 255, 0.72)';
+    function readTheme() {
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        const ink = light ? '#17161C' : '#FFFFFF';
+        colors = COLOR_VARS.map(() => ink);
+        textColor = ink;
+        muted = light ? 'rgba(23, 22, 28, 0.72)' : 'rgba(255, 255, 255, 0.72)';
     }
+    new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     function resize() {
         const r = canvas.getBoundingClientRect();
         if (!r.width) return;
