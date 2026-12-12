@@ -18,13 +18,18 @@ const HOST = '127.0.0.1';
 // 예전 포트(4000) 주소에 남은 브라우저 기록을 옮길 수 있도록 같은 서버를 이 포트로도 연다 (0이면 끔)
 const LEGACY_PORT = Number(process.env.LEGACY_PORT || 0); // 예전 포트(4000) 기록 이사용. 기본은 끔
 
-// ── Claude CLI (claude -p) engine config ─────────────────────────────────────
+// ── Local AI CLI engine config (claude -p / codex / gemini) ──────────────────
+const PITL_ENGINE = (process.env.PITL_ENGINE || 'auto').toLowerCase();
 const CLAUDE_BIN = process.env.CLAUDE_BIN || 'claude';
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL || '';
-const CLAUDE_TIMEOUT_MS = Number(process.env.CLAUDE_TIMEOUT_MS) || 10 * 60 * 1000;
-// 프로젝트의 CLAUDE.md·스킬·훅이 끼어들지 않도록 빈 작업 폴더에서 실행
-const claudeCwd = path.join(os.tmpdir(), 'pitl-claude-cwd');
-fs.mkdirSync(claudeCwd, { recursive: true });
+const CODEX_BIN = process.env.CODEX_BIN || 'codex';
+const CODEX_MODEL = process.env.CODEX_MODEL || '';
+const GEMINI_BIN = process.env.GEMINI_BIN || 'gemini';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || '';
+const LLM_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS || process.env.CLAUDE_TIMEOUT_MS) || 10 * 60 * 1000;
+// 프로젝트의 CLAUDE.md·AGENTS.md·스킬·훅이 끼어들지 않도록 빈 작업 폴더에서 실행
+const cliCwd = path.join(os.tmpdir(), 'pitl-cli-cwd');
+fs.mkdirSync(cliCwd, { recursive: true });
 
 // ── 한국어 문장 규칙 (inte-not-ko-slop 스킬의 작성 규칙) ──────────────────────
 // 한국어가 들어간 생성 요청이면 시스템 프롬프트 끝에 prompts/ko-writing-style.md 를 붙인다.
@@ -44,8 +49,23 @@ function withKoreanStyle(systemInstruction, userPrompt, lang) {
     return `${systemInstruction}\n\n---\n\n${KO_STYLE_GUIDE}`;
 }
 
-const claudeCheck = spawnSync(CLAUDE_BIN, ['--version'], { encoding: 'utf-8', timeout: 15000 });
-const CLAUDE_VERSION = claudeCheck.status === 0 ? claudeCheck.stdout.trim() : null;
+function probeCli(bin) {
+    const res = spawnSync(bin, ['--version'], { encoding: 'utf-8', timeout: 15000 });
+    return res.status === 0 ? res.stdout.trim() : null;
+}
+const CLI_ENGINES = {
+    claude: { bin: CLAUDE_BIN, label: 'claude -p', version: probeCli(CLAUDE_BIN) },
+    codex: { bin: CODEX_BIN, label: 'codex exec', version: probeCli(CODEX_BIN) },
+    gemini: { bin: GEMINI_BIN, label: 'gemini -p', version: probeCli(GEMINI_BIN) },
+};
+const AVAILABLE_ENGINES = Object.entries(CLI_ENGINES).filter(([, info]) => info.version).map(([name]) => name);
+function resolveEngine(requested = PITL_ENGINE) {
+    const name = String(requested || PITL_ENGINE).toLowerCase();
+    if (name === 'auto') return AVAILABLE_ENGINES[0] || null;
+    if (CLI_ENGINES[name]?.version) return name;
+    return null;
+}
+const DEFAULT_ENGINE = resolveEngine();
 
 // ── Local-only guard ─────────────────────────────────────────────────────────
 // 브라우저 요청은 원격 사이트에서 와도 IP가 127.0.0.1이므로, Host/Origin 헤더로
@@ -97,38 +117,18 @@ const outputsDir = path.join(__dirname, 'outputs');
 if (!fs.existsSync(workspaceDir)) fs.mkdirSync(workspaceDir);
 if (!fs.existsSync(outputsDir)) fs.mkdirSync(outputsDir);
 
-// Helper to call Claude via the local CLI (claude -p)
-// 도구·MCP·설정·슬래시 커맨드를 모두 끈 순수 텍스트 생성 모드로 실행한다.
-function callClaude(systemInstruction, userPrompt, logCallback = null, signal = null, lang = null) {
+// Shared helper to spawn a local CLI process with timeout and abort handling
+function spawnCli(bin, args, stdinText, signal = null, timeoutMs = LLM_TIMEOUT_MS) {
     return new Promise((resolve, reject) => {
-        if (!CLAUDE_VERSION) {
-            return reject(new Error(`Claude CLI(${CLAUDE_BIN})를 찾을 수 없습니다. 설치 및 로그인 여부를 확인하세요.`));
-        }
-        const args = [
-            '-p',
-            '--output-format', 'json',
-            '--tools', '',
-            '--setting-sources', '',
-            '--strict-mcp-config',
-            '--disable-slash-commands',
-            '--no-session-persistence',
-            '--system-prompt', withKoreanStyle(systemInstruction, userPrompt, lang)
-        ];
-        if (CLAUDE_MODEL) args.push('--model', CLAUDE_MODEL);
-
-        const child = spawn(CLAUDE_BIN, args, { cwd: claudeCwd, stdio: ['pipe', 'pipe', 'pipe'] });
+        const child = spawn(bin, args, { cwd: cliCwd, stdio: ['pipe', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
         let timedOut = false;
-        const timer = setTimeout(() => {
-            timedOut = true;
-            child.kill('SIGTERM');
-        }, CLAUDE_TIMEOUT_MS);
+        const timer = setTimeout(() => { timedOut = true; child.kill('SIGTERM'); }, timeoutMs);
 
         // 청크 경계에서 한글(멀티바이트 UTF-8)이 깨지지 않도록 스트림 디코딩
         child.stdout.setEncoding('utf8');
         child.stderr.setEncoding('utf8');
-        // 브라우저가 요청을 끊으면(중지) claude -p 프로세스도 바로 끝낸다
         let aborted = false;
         const onAbort = () => { aborted = true; child.kill('SIGTERM'); };
         if (signal) {
@@ -139,31 +139,85 @@ function callClaude(systemInstruction, userPrompt, logCallback = null, signal = 
         child.stderr.on('data', chunk => { stderr += chunk; });
         child.on('error', err => {
             clearTimeout(timer);
-            reject(new Error(`Claude CLI 실행 실패: ${err.message}`));
+            reject(new Error(`${bin} 실행 실패: ${err.message}`));
         });
         child.on('close', code => {
             clearTimeout(timer);
             if (signal) signal.removeEventListener('abort', onAbort);
             if (aborted) return reject(new Error('요청이 취소되었습니다.'));
-            if (timedOut) {
-                if (logCallback) logCallback(`[타임아웃] claude -p 응답이 ${CLAUDE_TIMEOUT_MS / 1000}초를 넘었습니다.`);
-                return reject(new Error(`claude -p 응답 시간 초과 (${CLAUDE_TIMEOUT_MS / 1000}s)`));
-            }
-            let parsed;
-            try {
-                parsed = JSON.parse(stdout);
-            } catch {
-                return reject(new Error(`claude -p 출력 파싱 실패 (exit ${code}): ${(stderr || stdout).slice(0, 300)}`));
-            }
-            if (parsed.is_error || code !== 0 || !parsed.result) {
-                if (logCallback) logCallback(`[에러 감지] claude -p 호출 실패: ${parsed.result || parsed.subtype || code}`);
-                return reject(new Error(`claude -p 호출 실패: ${parsed.result || parsed.subtype || `exit ${code}`}`));
-            }
-            resolve(parsed.result);
+            if (timedOut) return reject(new Error(`${bin} 응답 시간 초과 (${timeoutMs / 1000}s)`));
+            resolve({ code, stdout, stderr });
         });
-
-        child.stdin.end(userPrompt);
+        child.stdin.end(stdinText);
     });
+}
+
+function combinePrompts(systemPrompt, userPrompt) {
+    return `<SYSTEM_INSTRUCTION>\n${systemPrompt}\n</SYSTEM_INSTRUCTION>\n\n<USER_PROMPT>\n${userPrompt}\n</USER_PROMPT>`;
+}
+
+async function callClaude(systemPrompt, userPrompt, signal = null) {
+    const args = [
+        '-p', '--output-format', 'json', '--tools', '', '--setting-sources', '',
+        '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence',
+        '--system-prompt', systemPrompt
+    ];
+    if (CLAUDE_MODEL) args.push('--model', CLAUDE_MODEL);
+    const { code, stdout, stderr } = await spawnCli(CLAUDE_BIN, args, userPrompt, signal);
+    let parsed;
+    try { parsed = JSON.parse(stdout); }
+    catch { throw new Error(`claude -p 출력 파싱 실패 (exit ${code}): ${(stderr || stdout).slice(0, 300)}`); }
+    if (parsed.is_error || code !== 0 || !parsed.result) {
+        throw new Error(`claude -p 호출 실패: ${parsed.result || parsed.subtype || `exit ${code}`}`);
+    }
+    return parsed.result;
+}
+
+async function callCodex(systemPrompt, userPrompt, signal = null) {
+    const outFile = path.join(os.tmpdir(), `pitl-codex-${crypto.randomUUID()}.txt`);
+    const args = ['exec', '--skip-git-repo-check', '--ephemeral', '--sandbox', 'read-only', '--color', 'never', '-o', outFile];
+    if (CODEX_MODEL) args.push('-m', CODEX_MODEL);
+    args.push('-');
+    try {
+        const { code, stdout, stderr } = await spawnCli(CODEX_BIN, args, combinePrompts(systemPrompt, userPrompt), signal);
+        const result = fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8').trim() : stdout.trim();
+        if (code !== 0 || !result) {
+            throw new Error(`codex exec 호출 실패 (exit ${code}): ${(stderr || stdout).slice(0, 300)}`);
+        }
+        return result;
+    } finally {
+        try { fs.rmSync(outFile, { force: true }); } catch {}
+    }
+}
+
+async function callGemini(systemPrompt, userPrompt, signal = null) {
+    const args = ['-p', '', '--output-format', 'json', '--skip-trust'];
+    if (GEMINI_MODEL) args.push('-m', GEMINI_MODEL);
+    const { code, stdout, stderr } = await spawnCli(GEMINI_BIN, args, combinePrompts(systemPrompt, userPrompt), signal);
+    let text = '';
+    try {
+        const parsed = JSON.parse(stdout);
+        text = (parsed.response || parsed.result || '').trim();
+    } catch {
+        text = stdout.trim();
+    }
+    if (code !== 0 || !text) {
+        throw new Error(`gemini -p 호출 실패 (exit ${code}): ${(stderr || stdout).slice(0, 300)}`);
+    }
+    return text;
+}
+
+const ENGINE_HANDLERS = { claude: callClaude, codex: callCodex, gemini: callGemini };
+
+async function callLLM(systemInstruction, userPrompt, signal = null, lang = null, requestedEngine = PITL_ENGINE) {
+    const engine = resolveEngine(requestedEngine);
+    if (!engine) {
+        const target = requestedEngine === 'auto' ? 'claude / codex / gemini' : requestedEngine;
+        throw new Error(`사용 가능한 로컬 AI CLI(${target})를 찾을 수 없습니다. 설치 및 로그인 여부를 확인하세요.`);
+    }
+    const systemPrompt = withKoreanStyle(systemInstruction, userPrompt, lang);
+    const text = await ENGINE_HANDLERS[engine](systemPrompt, userPrompt, signal);
+    return { text, engine };
 }
 
 // Security: Sanitize Filenames
@@ -681,36 +735,40 @@ app.delete('/api/history', (req, res) => {
 });
 
 // ── GET /api/proxy-status ─────────────────────────────────────────────────────
-// 브라우저가 로컬 서버 실행 여부 및 Claude CLI 사용 가능 여부를 감지하는 엔드포인트
+// 브라우저가 로컬 서버 실행 여부 및 로컬 AI CLI(claude / codex / gemini) 사용 가능 여부를 감지하는 엔드포인트
 app.get('/api/proxy-status', (req, res) => {
+    const active = DEFAULT_ENGINE ? CLI_ENGINES[DEFAULT_ENGINE] : null;
     res.json({
         ok: true,
-        proxyAvailable: !!CLAUDE_VERSION,
-        engine: 'claude-cli',
-        version: CLAUDE_VERSION,
+        proxyAvailable: !!DEFAULT_ENGINE,
+        engine: DEFAULT_ENGINE,
+        version: active?.version || null,
+        availableEngines: AVAILABLE_ENGINES,
+        engines: CLI_ENGINES,
         port: PORT,
-        message: CLAUDE_VERSION
-            ? `✅ 로컬 서버 실행 중 — claude -p (${CLAUDE_VERSION})`
-            : `⚠️ 서버 실행 중이나 Claude CLI(${CLAUDE_BIN})를 찾을 수 없습니다.`
+        message: active
+            ? `✅ 로컬 서버 실행 중 — ${active.label} (${active.version})`
+            : `⚠️ 서버 실행 중이나 사용 가능한 로컬 AI CLI(claude / codex / gemini)를 찾을 수 없습니다.`
     });
 });
 
 // ── POST /api/llm ─────────────────────────────────────────────────────────────
-// 브라우저 대신 로컬 claude -p 로 생성하는 엔드포인트
+// 브라우저 대신 로컬 AI CLI(claude -p / codex / gemini)로 생성하는 엔드포인트
 app.post('/api/llm', async (req, res) => {
-    const { systemInstruction, userPrompt, lang } = req.body || {};
+    const { systemInstruction, userPrompt, lang, engine: requestedEngine } = req.body || {};
     if (typeof systemInstruction !== 'string' || typeof userPrompt !== 'string' || !systemInstruction || !userPrompt) {
         return res.status(400).json({ error: 'systemInstruction 과 userPrompt 가 필요합니다.' });
     }
-    if (!CLAUDE_VERSION) {
-        return res.status(503).json({ error: `Claude CLI(${CLAUDE_BIN})를 찾을 수 없습니다.` });
+    const targetEngine = resolveEngine(requestedEngine);
+    if (!targetEngine) {
+        return res.status(503).json({ error: `사용 가능한 로컬 AI CLI(${requestedEngine || PITL_ENGINE})를 찾을 수 없습니다.` });
     }
 
     const ac = new AbortController();
     res.on('close', () => { if (!res.writableEnded) ac.abort(); });
     try {
-        const text = await callClaude(systemInstruction, userPrompt, null, ac.signal, lang === 'en' || lang === 'ko' ? lang : null);
-        res.json({ ok: true, text });
+        const { text, engine } = await callLLM(systemInstruction, userPrompt, ac.signal, lang === 'en' || lang === 'ko' ? lang : null, targetEngine);
+        res.json({ ok: true, text, engine });
     } catch (err) {
         if (!res.writableEnded && !ac.signal.aborted) res.status(500).json({ ok: false, error: err.message });
     }
@@ -724,9 +782,10 @@ if (LEGACY_PORT && LEGACY_PORT !== PORT) {
 app.listen(PORT, HOST, () => {
     console.log(`[PITL Engine] Server is running on http://localhost:${PORT}`);
     if (ALLOWED_ORIGINS.size) console.log(`[PITL Engine] Also accepting the web app from: ${[...ALLOWED_ORIGINS].join(', ')}`);
-    console.log(CLAUDE_VERSION
-        ? `[PITL Engine] claude -p engine ready (${CLAUDE_VERSION})`
-        : `[PITL Engine] ⚠️ Claude CLI (${CLAUDE_BIN}) not found — generation is disabled`);
+    const active = DEFAULT_ENGINE ? CLI_ENGINES[DEFAULT_ENGINE] : null;
+    console.log(active
+        ? `[PITL Engine] ${active.label} engine ready (${active.version}) | available: ${AVAILABLE_ENGINES.join(', ')}`
+        : `[PITL Engine] ⚠️ No local AI CLI found (claude / codex / gemini) — generation is disabled`);
     console.log(KO_STYLE_GUIDE
         ? `[PITL Engine] Korean writing rules on (prompts/ko-writing-style.md)`
         : `[PITL Engine] Korean writing rules off`);

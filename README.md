@@ -66,7 +66,10 @@ npm start
 | --- | --- | --- |
 | `PORT` | `7878` | 서버 포트 |
 | `ALLOWED_ORIGINS` | `https://drbrookskim.github.io,https://pitls.pages.dev` | 로컬 서버에 접속할 수 있는 웹 주소 |
-| `CLAUDE_BIN` / `CLAUDE_MODEL` / `CLAUDE_TIMEOUT_MS` | 비어 있음 | `claude` 실행 파일 경로, 모델, 제한 시간(기본 600000ms) |
+| `PITL_ENGINE` | `auto` | 사용할 로컬 CLI 엔진 (`auto`, `claude`, `codex`, `gemini`). `auto`는 `claude → codex → gemini` 순으로 자동 선택 |
+| `CLAUDE_BIN` / `CODEX_BIN` / `GEMINI_BIN` | 비어 있음 | 각 CLI 실행 파일 경로 (PATH에 없을 때만 지정) |
+| `CLAUDE_MODEL` / `CODEX_MODEL` / `GEMINI_MODEL` | 비어 있음 | 각 엔진별 모델 지정 |
+| `LLM_TIMEOUT_MS` | `600000` | 1회 생성 최대 대기 시간(ms, `CLAUDE_TIMEOUT_MS` 호환) |
 | `PITL_KO_STYLE` | `on` | 한국어 문장 규칙(`prompts/ko-writing-style.md`)을 생성 요청에 붙입니다. `off`로 끕니다. |
 
 `.env`는 커밋하지 마세요. 값을 바꾼 뒤에는 서버를 다시 켜야 적용됩니다.
