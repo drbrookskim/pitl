@@ -7,7 +7,8 @@
 ## 준비물
 
 - [Node.js](https://nodejs.org)
-- [Claude Code](https://claude.com/claude-code) CLI. 터미널에서 `claude`로 한 번 로그인해 두어야 합니다. 서버는 기획을 만들 때 `claude -p`를 호출합니다.
+- [Claude Code](https://claude.com/claude-code) CLI (기본 엔진). 터미널에서 `claude`로 한 번 로그인해 두어야 합니다. 서버는 기획을 만들 때 기본적으로 `claude -p`를 호출합니다.
+- **기타 로컬 AI CLI 연동 가능**: 로컬호스트(`localhost:7878`) 서버 구조이므로 `claude -p` 외에도 **Codex CLI**(`codex`)나 **Gemini / AGY(Antigravity)** 방식의 로컬 CLI·에이전트로도 엔진을 연결해 사용할 수 있습니다.
 - git. 코드를 처음 받을 때만 필요합니다.
 
 ## 빠른 실행 (더블클릭)
@@ -32,7 +33,7 @@
 ## 직접 실행 (터미널)
 
 ```bash
-git clone https://github.com/ndkkdn/pitl.git
+git clone https://github.com/drbrookskim/pitl.git
 cd pitl
 npm install
 cp .env.example .env    # 필요하면 값 수정
@@ -43,19 +44,19 @@ npm start
 
 ```
 [PITL Engine] Server is running on http://localhost:7878
-[PITL Engine] Also accepting the web app from: https://ndkkdn.github.io
+[PITL Engine] Also accepting the web app from: https://drbrookskim.github.io
 [PITL Engine] claude -p engine ready (...)
 ```
 
 ## 웹 화면과 연결하기
 
 1. 서버를 켭니다.
-2. https://ndkkdn.github.io/pitl/demo.html (또는 http://localhost:7878) 에서 **다시 연결**을 누릅니다.
+2. https://drbrookskim.github.io/pitl/demo.html (또는 https://pitls.pages.dev/demo.html, http://localhost:7878) 에서 **다시 연결**을 누릅니다.
 3. Chrome이 로컬 네트워크 접근을 물으면 **허용**을 누릅니다. 공개 사이트가 내 컴퓨터의 `localhost`에 접속하려면 이 허용이 필요합니다.
 
 ## 기록은 어디에 저장되나요
 
-만든 기획서와 기록은 모두 이 컴퓨터의 `_workspace/history/` 폴더에만 JSON 파일로 저장됩니다. PITL은 기획서를 GitHub나 다른 서버에 올리지 않습니다. 기획 문서를 만들 때 아이디어와 앞 단계 문서가 내 Claude Code(`claude -p`)로 전달될 뿐입니다. 공유하려면 기획서 화면에서 HTML 문서·슬라이드로 내려받아 직접 보내세요.
+만든 기획서와 기록은 모두 이 컴퓨터의 `_workspace/history/` 폴더에만 JSON 파일로 저장됩니다. PITL은 기획서를 GitHub나 다른 서버에 올리지 않습니다. 기획 문서를 만들 때 아이디어와 앞 단계 문서가 내 컴퓨터에서 실행되는 로컬 AI CLI(기본 `claude -p`, 또는 설정에 따라 `codex` · `gemini(AGY)`)로 전달될 뿐입니다. 공유하려면 기획서 화면에서 HTML 문서·슬라이드로 내려받아 직접 보내세요.
 
 `_workspace/`는 `.gitignore`에 들어 있어 커밋되지 않습니다.
 
@@ -64,7 +65,7 @@ npm start
 | 키 | 기본값 | 설명 |
 | --- | --- | --- |
 | `PORT` | `7878` | 서버 포트 |
-| `ALLOWED_ORIGINS` | `https://ndkkdn.github.io` | 로컬 서버에 접속할 수 있는 웹 주소 |
+| `ALLOWED_ORIGINS` | `https://drbrookskim.github.io,https://pitls.pages.dev` | 로컬 서버에 접속할 수 있는 웹 주소 |
 | `CLAUDE_BIN` / `CLAUDE_MODEL` / `CLAUDE_TIMEOUT_MS` | 비어 있음 | `claude` 실행 파일 경로, 모델, 제한 시간(기본 600000ms) |
 | `PITL_KO_STYLE` | `on` | 한국어 문장 규칙(`prompts/ko-writing-style.md`)을 생성 요청에 붙입니다. `off`로 끕니다. |
 

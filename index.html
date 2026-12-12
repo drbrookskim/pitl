@@ -19,13 +19,13 @@
         } catch (e) { /* 기본 다크 */ }
     </script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="canonical" href="https://ndkkdn.github.io/pitl/">
+    <link rel="canonical" href="https://drbrookskim.github.io/pitl/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PITL">
     <meta property="og:title" content="PITL — Planning in the Loop">
     <meta property="og:description" content="아이디어 한 줄을 1-Pager부터 PRD, 와이어프레임, 프로토타입, QA 감사까지 9개 기획 문서로. 중간에 멈춰 사람이 검토합니다.">
-    <meta property="og:url" content="https://ndkkdn.github.io/pitl/">
-    <meta property="og:image" content="https://ndkkdn.github.io/pitl/assets/og.jpg">
+    <meta property="og:url" content="https://drbrookskim.github.io/pitl/">
+    <meta property="og:image" content="https://drbrookskim.github.io/pitl/assets/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -218,7 +218,7 @@
                 <div class="feat wide reveal">
                     <span class="ic"><i class="fa-solid fa-house-laptop"></i></span>
                     <h3>기록은 내 컴퓨터에만</h3>
-                    <p>기획 생성과 기록 저장은 내 컴퓨터의 로컬 서버(<code style="font:13px 'Fira Code',monospace">localhost:7878</code>)가 합니다. 웹 화면은 그 서버에 연결해서 쓰는 창입니다.</p>
+                    <p>기획 생성과 기록 저장은 내 컴퓨터의 로컬 서버(<code style="font:13px 'Fira Code',monospace">localhost:7878</code>)가 합니다. 웹 화면은 그 서버에 연결해서 쓰는 창이며, 기본 <code style="font:13px 'Fira Code',monospace">claude -p</code> 외에도 Codex · Gemini(AGY) 같은 로컬 CLI 방식으로도 연결할 수 있습니다.</p>
                     <div class="mini"><span class="mut">$</span> npm start<br><span class="ok">[PITL Engine]</span> Server is running on http://localhost:7878<br><span class="ok">[PITL Engine]</span> claude -p engine ready</div>
                 </div>
                 <div class="feat reveal">
@@ -247,15 +247,15 @@
                 <div class="dl-brief-text">
                     <span class="label">Download</span>
                     <h2>지금 받아서 시작하세요</h2>
-                    <p class="lead">압축을 풀고 시작 스크립트를 더블클릭하면 설치부터 서버 실행까지 한 번에 진행됩니다. Node.js와 로그인된 Claude Code가 필요합니다.</p>
+                    <p class="lead">압축을 풀고 시작 스크립트를 더블클릭하면 설치부터 서버 실행까지 한 번에 진행됩니다. Node.js와 로그인된 로컬 AI CLI(기본 Claude Code, 또는 Codex · Gemini/AGY)가 필요합니다.</p>
                     <div class="hero-cta" style="justify-content: flex-start; margin-top: 26px;">
-                        <a class="btn btn-primary btn-lg" href="https://github.com/ndkkdn/pitl/archive/refs/heads/main.zip" data-os-href="download.html#terminal" lang="en"><i class="fa-solid fa-download"></i><span data-os-label>Download</span></a>
+                        <a class="btn btn-primary btn-lg" href="https://github.com/drbrookskim/pitl/archive/refs/heads/main.zip" data-os-href="download.html#terminal" lang="en"><i class="fa-solid fa-download"></i><span data-os-label>Download</span></a>
                         <a class="btn btn-ghost btn-lg" href="download.html">모든 다운로드 옵션 <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
-                    <p class="note" lang="en">Also for Windows · Linux · <a href="download.html#terminal">Install from GitHub via terminal</a> · <a href="https://github.com/ndkkdn/pitl" target="_blank" rel="noopener">Source on GitHub</a></p>
+                    <p class="note" lang="en">Also for Windows · Linux · <a href="download.html#terminal">Install from GitHub via terminal</a> · <a href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener">Source on GitHub</a></p>
                 </div>
                 <div class="code" data-pane="unix"><button class="copy" type="button"><i class="fa-regular fa-copy"></i>복사</button><span class="c"># GitHub에서 터미널로 설치</span>
-<span class="p">$ </span>git clone https://github.com/ndkkdn/pitl.git
+<span class="p">$ </span>git clone https://github.com/drbrookskim/pitl.git
 <span class="p">$ </span>cd pitl && npm install
 <span class="p">$ </span>npm start</div>
             </div>
@@ -276,7 +276,7 @@
                 </details>
                 <details>
                     <summary>왜 로컬 서버가 필요한가요?</summary>
-                    <p>기획 문서는 내 컴퓨터에 로그인된 Claude Code(<code>claude -p</code>)로 만듭니다. 웹 화면은 브라우저에서 열리지만, 실제 생성과 기록 저장은 <code>localhost:7878</code>에서 돌아가는 서버가 맡습니다.</p>
+                    <p>기획 문서는 내 컴퓨터에서 실행되는 로컬 AI CLI로 만듭니다. 기본 엔진은 Claude Code(<code>claude -p</code>)이며, 로컬호스트(<code>localhost:7878</code>) 서버 방식이기 때문에 <code>codex</code>나 <code>gemini</code>(AGY) 같은 다른 로컬 CLI 엔진으로도 연동해 사용할 수 있습니다. 웹 화면은 브라우저에서 열리지만, 실제 생성과 기록 저장은 내 컴퓨터의 서버가 맡습니다.</p>
                 </details>
                 <details>
                     <summary>내 기획 기록은 어디에 저장되나요?</summary>
@@ -284,7 +284,7 @@
                 </details>
                 <details>
                     <summary>비용이 드나요?</summary>
-                    <p>PITL 자체는 무료로 받을 수 있습니다. 기획 문서를 만들 때는 내 Claude Code 계정의 사용량이 쓰입니다.</p>
+                    <p>PITL 자체는 무료로 받을 수 있습니다. 기획 문서를 만들 때는 연결한 로컬 CLI(Claude Code, Codex, Gemini/AGY 등) 계정의 사용량이 쓰입니다.</p>
                 </details>
                 <details>
                     <summary>"로컬 PITL 서버에 연결되지 않았습니다"라고 나와요.</summary>
@@ -307,7 +307,7 @@
                 <div class="hero-cta">
                     <a class="btn btn-primary" href="download.html"><i class="fa-solid fa-download"></i>다운로드</a>
                     <a class="btn btn-ghost" href="demo.html"><i class="fa-solid fa-play"></i>데모 열기</a>
-                    <a class="btn btn-ghost" href="https://github.com/ndkkdn/pitl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
+                    <a class="btn btn-ghost" href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
                 </div>
             </div>
         </div>
@@ -332,13 +332,13 @@
                 <div>
                     <h4>시작하기</h4>
                     <a href="download.html">다운로드</a>
-                    <a href="https://github.com/ndkkdn/pitl#readme" target="_blank" rel="noopener">README</a>
+                    <a href="https://github.com/drbrookskim/pitl#readme" target="_blank" rel="noopener">README</a>
                     <a href="#faq">FAQ</a>
-                    <a href="https://github.com/ndkkdn/pitl" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
         </div>
-        <div class="copyright">© 2026 PITL · <a href="https://github.com/ndkkdn/pitl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+        <div class="copyright">© 2026 PITL · <a href="https://github.com/drbrookskim/pitl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
     </div>
 </footer>
 

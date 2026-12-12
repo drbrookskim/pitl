@@ -52,8 +52,8 @@ const CLAUDE_VERSION = claudeCheck.status === 0 ? claudeCheck.stdout.trim() : nu
 // 같은 로컬 origin 또는 허용한 웹 화면(GitHub Pages)에서 온 요청만 받는다 (CSRF / DNS rebinding 차단).
 const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`,
     ...(LEGACY_PORT && LEGACY_PORT !== PORT ? [`localhost:${LEGACY_PORT}`, `127.0.0.1:${LEGACY_PORT}`] : [])]);
-// GitHub Pages(https://ndkkdn.github.io/pitl/)에서 연 화면이 이 로컬 서버를 쓸 수 있게 허용할 origin 목록
-const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS ?? 'https://ndkkdn.github.io')
+// GitHub Pages(https://drbrookskim.github.io/pitl/) 및 Cloudflare Pages(https://pitls.pages.dev)에서 연 화면이 이 로컬 서버를 쓸 수 있게 허용할 origin 목록
+const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS ?? 'https://drbrookskim.github.io,https://pitls.pages.dev')
     .split(',').map(o => o.trim().replace(/\/$/, '')).filter(Boolean));
 function localOnlyGuard(req, res, next) {
     if (!ALLOWED_HOSTS.has(req.headers.host)) {

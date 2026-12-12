@@ -10,7 +10,7 @@ rem  - Elsewhere: clones the repo into a "pitl" subfolder
 rem  - Creates .env, runs npm start
 rem ------------------------------------------------------------
 
-set "REPO_URL=https://github.com/ndkkdn/pitl.git"
+set "REPO_URL=https://github.com/drbrookskim/pitl.git"
 set "HERE=%~dp0"
 
 rem 1. Check required tools
@@ -50,7 +50,7 @@ if not exist ".env" (
 
 rem 5. Start the server
 echo [4/4] Starting server: http://localhost:7878
-echo        Open https://ndkkdn.github.io/pitl/demo.html (or http://localhost:7878) and click "Reconnect".
+echo        Open https://drbrookskim.github.io/pitl/demo.html (or https://pitls.pages.dev/demo.html, http://localhost:7878) and click "Reconnect".
 echo        If Chrome asks for local network access, click Allow.
 echo        Keep this window open while you use it. Press Ctrl+C to stop.
 echo.

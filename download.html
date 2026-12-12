@@ -48,7 +48,7 @@
             <h1 lang="en">Get <span class="grad-text">PITL</span><br>on your machine.</h1>
             <p class="lead">압축 파일을 받아 시작 스크립트를 더블클릭하면 패키지 설치, 설정 파일 생성, 서버 실행까지 한 번에 끝납니다.</p>
             <div class="hero-cta">
-                <a class="btn btn-primary btn-lg" href="https://github.com/ndkkdn/pitl/archive/refs/heads/main.zip" data-os-href="#terminal" lang="en"><i class="fa-solid fa-download"></i><span data-os-label>Download ZIP</span></a>
+                <a class="btn btn-primary btn-lg" href="https://github.com/drbrookskim/pitl/archive/refs/heads/main.zip" data-os-href="#terminal" lang="en"><i class="fa-solid fa-download"></i><span data-os-label>Download ZIP</span></a>
                 <a class="btn btn-ghost btn-lg" href="#terminal" lang="en">Install from terminal</a>
             </div>
             <ul class="trust" lang="en">
@@ -68,12 +68,12 @@
                 <p class="lead">macOS와 Windows는 같은 ZIP 안에 각자의 시작 스크립트가 들어 있습니다. 스크립트가 Node.js와 <code style="font:14px 'Fira Code',monospace">claude</code> 설치 여부부터 확인합니다.</p>
             </div>
             <div class="os-grid three">
-                <a class="os reveal" data-os="mac" href="https://github.com/ndkkdn/pitl/archive/refs/heads/main.zip">
+                <a class="os reveal" data-os="mac" href="https://github.com/drbrookskim/pitl/archive/refs/heads/main.zip">
                     <i class="fa-brands fa-apple"></i>
                     <span><b>macOS<span class="rec">추천</span></b><small>ZIP을 풀고 <code>start.command</code>를 더블클릭합니다. Apple Silicon과 Intel 모두 됩니다.</small></span>
                     <span class="go">ZIP 받기 <i class="fa-solid fa-arrow-down" style="font-size:13px"></i></span>
                 </a>
-                <a class="os reveal" data-os="win" href="https://github.com/ndkkdn/pitl/archive/refs/heads/main.zip">
+                <a class="os reveal" data-os="win" href="https://github.com/drbrookskim/pitl/archive/refs/heads/main.zip">
                     <i class="fa-brands fa-windows"></i>
                     <span><b>Windows<span class="rec">추천</span></b><small>ZIP을 풀고 <code>start.cmd</code>를 더블클릭합니다. Windows 10/11.</small></span>
                     <span class="go">ZIP 받기 <i class="fa-solid fa-arrow-down" style="font-size:13px"></i></span>
@@ -104,21 +104,21 @@
                     <button type="button" role="tab" aria-selected="false" data-tab="gh"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub CLI</button>
                 </div>
                 <div class="code tabbed" data-pane="unix"><button class="copy" type="button"><i class="fa-regular fa-copy"></i>복사</button><span class="c"># 코드를 받고, 패키지를 설치하고, 서버를 켭니다</span>
-<span class="p">$ </span>git clone https://github.com/ndkkdn/pitl.git
+<span class="p">$ </span>git clone https://github.com/drbrookskim/pitl.git
 <span class="p">$ </span>cd pitl && npm install
 <span class="p">$ </span>cp .env.example .env
 <span class="p">$ </span>npm start</div>
                 <div class="code tabbed" data-pane="win" hidden><button class="copy" type="button"><i class="fa-regular fa-copy"></i>복사</button><span class="c"># PowerShell</span>
-<span class="p">&gt; </span>git clone https://github.com/ndkkdn/pitl.git
+<span class="p">&gt; </span>git clone https://github.com/drbrookskim/pitl.git
 <span class="p">&gt; </span>cd pitl; npm install
 <span class="p">&gt; </span>copy .env.example .env
 <span class="p">&gt; </span>npm start</div>
                 <div class="code tabbed" data-pane="gh" hidden><button class="copy" type="button"><i class="fa-regular fa-copy"></i>복사</button><span class="c"># GitHub CLI(gh)로 받습니다. 처음이면 gh auth login 먼저</span>
-<span class="p">$ </span>gh repo clone ndkkdn/pitl
+<span class="p">$ </span>gh repo clone drbrookskim/pitl
 <span class="p">$ </span>cd pitl && npm install
 <span class="p">$ </span>cp .env.example .env
 <span class="p">$ </span>npm start</div>
-                <p class="note" data-pane-note="gh" hidden>Windows PowerShell에서는 <code>&amp;&amp;</code> 대신 <code>;</code>, <code>cp</code> 대신 <code>copy</code>를 쓰세요. 저장소: <a href="https://github.com/ndkkdn/pitl" target="_blank" rel="noopener">github.com/ndkkdn/pitl</a></p>
+                <p class="note" data-pane-note="gh" hidden>Windows PowerShell에서는 <code>&amp;&amp;</code> 대신 <code>;</code>, <code>cp</code> 대신 <code>copy</code>를 쓰세요. 저장소: <a href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener">github.com/drbrookskim/pitl</a></p>
                 <p class="note">정상으로 켜지면 터미널에 <code>[PITL Engine] Server is running on http://localhost:7878</code>이 출력됩니다.</p>
             </div>
         </div>
@@ -131,7 +131,7 @@
                 <h3 class="sec-title">준비물</h3>
                 <ul class="req">
                     <li><i class="fa-solid fa-check"></i><span><b>Node.js</b> — <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>에서 설치합니다.</span></li>
-                    <li><i class="fa-solid fa-check"></i><span><b>Claude Code CLI</b> — 터미널에서 <code>claude</code>를 한 번 실행해 로그인해 두세요. 기획 문서는 <code>claude -p</code>로 만듭니다.</span></li>
+                    <li><i class="fa-solid fa-check"></i><span><b>로컬 AI CLI (기본 Claude Code)</b> — 터미널에서 <code>claude</code>를 한 번 실행해 로그인해 두세요. 기본은 <code>claude -p</code>로 생성하며, 로컬호스트 방식이므로 <code>codex</code>나 <code>gemini</code>(AGY) CLI 방식으로도 연동할 수 있습니다.</span></li>
                     <li><i class="fa-solid fa-check"></i><span><b>git</b> — 터미널로 설치하거나 업데이트할 때만 필요합니다. GitHub CLI(<code>gh</code>)는 선택입니다.</span></li>
                 </ul>
             </div>
@@ -174,7 +174,7 @@
                 <li><b>기획 생성이 실패해요</b><span>터미널에서 <code>claude</code>를 실행해 로그인 상태를 확인하세요.</span></li>
                 <li><b>다른 주소에서 띄운 화면이 연결되지 않아요</b><span><code>.env</code>의 <code>ALLOWED_ORIGINS</code>에 그 주소를 추가하고 서버를 다시 켜세요.</span></li>
             </ul>
-            <p class="note reveal">더 자세한 설정은 <a href="https://github.com/ndkkdn/pitl#readme" target="_blank" rel="noopener">README</a>를 보거나, <a href="https://github.com/ndkkdn/pitl/issues" target="_blank" rel="noopener">GitHub 이슈</a>로 남겨 주세요.</p>
+            <p class="note reveal">더 자세한 설정은 <a href="https://github.com/drbrookskim/pitl#readme" target="_blank" rel="noopener">README</a>를 보거나, <a href="https://github.com/drbrookskim/pitl/issues" target="_blank" rel="noopener">GitHub 이슈</a>로 남겨 주세요.</p>
         </div>
     </section>
 </main>
@@ -197,13 +197,13 @@
                 <div>
                     <h4>시작하기</h4>
                     <a href="download.html">다운로드</a>
-                    <a href="https://github.com/ndkkdn/pitl#readme" target="_blank" rel="noopener">README</a>
+                    <a href="https://github.com/drbrookskim/pitl#readme" target="_blank" rel="noopener">README</a>
                     <a href="index.html#faq">FAQ</a>
-                    <a href="https://github.com/ndkkdn/pitl" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
         </div>
-        <div class="copyright">© 2026 PITL · <a href="https://github.com/ndkkdn/pitl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+        <div class="copyright">© 2026 PITL · <a href="https://github.com/drbrookskim/pitl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
     </div>
 </footer>
 
