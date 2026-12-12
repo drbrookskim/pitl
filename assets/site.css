@@ -107,8 +107,7 @@ section { padding: clamp(72px, 10vw, 120px) 0; }
 .how-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .how-overlay .gate-halo { transform-origin: 715px 400px; animation: gatePulse 3.2s ease-in-out infinite; transition: opacity .35s ease; }
 .how-overlay .gate-ring { transform-origin: 715px 400px; animation: gateRing 3.2s ease-out infinite; transition: opacity .35s ease; }
-.how-overlay .gate-dim { fill: #12192C; opacity: 0; transition: opacity .35s ease; }
-:root[data-theme="light"] .how-overlay .gate-dim { fill: #EDF1F4; }
+.how-overlay .gate-dim { opacity: 0; transition: opacity .35s ease; }
 .how-overlay .flow-line { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 18; opacity: .55; animation: flowDash 2.4s linear infinite; transition: opacity .35s ease; }
 .how-overlay .flow-line.phase1 { stroke: #34D399; }
 .how-overlay .flow-line.phase2 { stroke: #8B6CFF; animation-duration: 2.2s; }
@@ -119,7 +118,8 @@ section { padding: clamp(72px, 10vw, 120px) 0; }
 .how-diagram.mid-review-off .gate-ring,
 .how-diagram.mid-review-off .flow-line.gate-exp,
 .how-diagram.mid-review-off .gate-exp-dot { opacity: 0; animation-play-state: paused; }
-.how-diagram.mid-review-off .gate-dim { opacity: .72; }
+.how-diagram.mid-review-off .gate-dim { opacity: .85; }
+:root[data-theme="light"] .how-diagram.mid-review-off .gate-dim { opacity: 0; }
 .how-diagram.mid-review-off .flow-line.bypass { opacity: .82; }
 .how-diagram.mid-review-off .bypass-dot { opacity: 1; }
 :root[data-theme="light"] .how-overlay .flow-line { opacity: .45; }

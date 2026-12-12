@@ -118,6 +118,11 @@
                             <stop offset="65%" stop-color="#F5B544" stop-opacity="0.12"/>
                             <stop offset="100%" stop-color="#F5B544" stop-opacity="0"/>
                         </radialGradient>
+                        <radialGradient id="gateDimDark" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#12192C" stop-opacity="0.65"/>
+                            <stop offset="65%" stop-color="#12192C" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#12192C" stop-opacity="0"/>
+                        </radialGradient>
                         <filter id="dotBlur" x="-50%" y="-50%" width="200%" height="200%">
                             <feGaussianBlur stdDeviation="3.5" result="blur"/>
                             <feMerge>
@@ -131,10 +136,10 @@
                         <path id="flow-bypass" d="M 590 315 C 690 255, 795 255, 895 310"/>
                     </defs>
 
-                    <!-- Mid-Review Gate pulsing halo & bypass dim -->
+                    <!-- Mid-Review Gate pulsing halo & soft bypass dim -->
                     <circle class="gate-halo" cx="715" cy="400" r="88" fill="url(#gateGlow)"/>
                     <circle class="gate-ring" cx="715" cy="400" r="54" stroke="#F5B544" stroke-width="1.8" stroke-opacity="0.45"/>
-                    <polygon class="gate-dim" points="715,316 842,400 715,484 588,400"/>
+                    <ellipse class="gate-dim" cx="715" cy="432" rx="118" ry="82" fill="url(#gateDimDark)"/>
 
                     <!-- Animated dashed flow lines -->
                     <use href="#flow-phase1" class="flow-line phase1"/>
