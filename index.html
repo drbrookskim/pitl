@@ -118,11 +118,6 @@
                             <stop offset="65%" stop-color="#F5B544" stop-opacity="0.12"/>
                             <stop offset="100%" stop-color="#F5B544" stop-opacity="0"/>
                         </radialGradient>
-                        <radialGradient id="gateDimDark" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#12192C" stop-opacity="0.65"/>
-                            <stop offset="65%" stop-color="#12192C" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#12192C" stop-opacity="0"/>
-                        </radialGradient>
                         <filter id="dotBlur" x="-50%" y="-50%" width="200%" height="200%">
                             <feGaussianBlur stdDeviation="3.5" result="blur"/>
                             <feMerge>
@@ -133,32 +128,38 @@
                         <path id="flow-phase1" d="M 185 375 L 250 425 L 245 550 L 355 625 L 495 515 L 395 445 L 495 380 L 590 315 L 715 400"/>
                         <path id="flow-phase2" d="M 715 400 L 895 310 L 1000 390 L 1105 325 L 1205 420 L 1125 480 L 1165 565"/>
                         <path id="flow-gate-export" d="M 715 400 L 890 465 L 950 450 L 1075 535"/>
-                        <path id="flow-bypass" d="M 590 315 C 690 255, 795 255, 895 310"/>
                     </defs>
 
-                    <!-- Mid-Review Gate pulsing halo & soft bypass dim -->
+                    <!-- Mid-Review Gate pulsing halo -->
                     <circle class="gate-halo" cx="715" cy="400" r="88" fill="url(#gateGlow)"/>
                     <circle class="gate-ring" cx="715" cy="400" r="54" stroke="#F5B544" stroke-width="1.8" stroke-opacity="0.45"/>
-                    <ellipse class="gate-dim" cx="715" cy="432" rx="118" ry="82" fill="url(#gateDimDark)"/>
 
                     <!-- Animated dashed flow lines -->
                     <use href="#flow-phase1" class="flow-line phase1"/>
                     <use href="#flow-phase2" class="flow-line phase2"/>
                     <use href="#flow-gate-export" class="flow-line gate-exp"/>
-                    <use href="#flow-bypass" class="flow-line bypass"/>
+
+                    <!-- Dots gathered at Mid-Review Gate (visible when ON) -->
+                    <g class="gate-wait-dots" filter="url(#dotBlur)">
+                        <circle class="wait-dot d1" cx="688" cy="398" r="5" fill="#34D399"/>
+                        <circle class="wait-dot d2" cx="715" cy="382" r="5" fill="#F5B544"/>
+                        <circle class="wait-dot d3" cx="742" cy="402" r="5" fill="#8B6CFF"/>
+                        <circle class="wait-dot d4" cx="702" cy="416" r="4.5" fill="#34D399"/>
+                        <circle class="wait-dot d5" cx="730" cy="418" r="4.5" fill="#F5B544"/>
+                    </g>
 
                     <!-- Traveling signal dots -->
-                    <circle r="5" fill="#34D399" filter="url(#dotBlur)" class="flow-dot">
+                    <circle r="5" fill="#34D399" filter="url(#dotBlur)" class="flow-dot phase1-dot">
                         <animateMotion dur="5.2s" repeatCount="indefinite" rotate="auto">
                             <mpath href="#flow-phase1"/>
                         </animateMotion>
                     </circle>
-                    <circle r="4.5" fill="#8B6CFF" filter="url(#dotBlur)" class="flow-dot">
+                    <circle r="4.5" fill="#8B6CFF" filter="url(#dotBlur)" class="flow-dot phase1-dot">
                         <animateMotion dur="5.2s" begin="2.6s" repeatCount="indefinite" rotate="auto">
                             <mpath href="#flow-phase1"/>
                         </animateMotion>
                     </circle>
-                    <circle r="5" fill="#34D399" filter="url(#dotBlur)" class="flow-dot">
+                    <circle r="5" fill="#34D399" filter="url(#dotBlur)" class="flow-dot phase2-dot">
                         <animateMotion dur="4.6s" begin="1.1s" repeatCount="indefinite" rotate="auto">
                             <mpath href="#flow-phase2"/>
                         </animateMotion>
@@ -166,11 +167,6 @@
                     <circle r="4.5" fill="#F5B544" filter="url(#dotBlur)" class="flow-dot gate-exp-dot">
                         <animateMotion dur="3.8s" begin="0.6s" repeatCount="indefinite" rotate="auto">
                             <mpath href="#flow-gate-export"/>
-                        </animateMotion>
-                    </circle>
-                    <circle r="4.5" fill="#8B6CFF" filter="url(#dotBlur)" class="flow-dot bypass-dot">
-                        <animateMotion dur="2.2s" repeatCount="indefinite" rotate="auto">
-                            <mpath href="#flow-bypass"/>
                         </animateMotion>
                     </circle>
                 </svg>
