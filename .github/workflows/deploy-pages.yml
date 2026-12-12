@@ -11,6 +11,7 @@ on:
       - 'samples.html'
       - 'assets/**'
       - 'samples/**'
+      - 'shared/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -43,7 +44,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html download.html demo.html samples.html dist/
-          cp -r assets samples dist/
+          cp -r assets samples shared dist/
 
       - name: Deploy to Cloudflare Pages (pitls)
         if: steps.check.outputs.ready == 'true'
