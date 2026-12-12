@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Sample Report — PITL</title>
+    <meta name="description" content="PITL로 생성한 실제 기획서(HTML 페이지)와 발표용 슬라이드(HTML 덱) 샘플 리포트.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        try {
+            const m = localStorage.getItem('pitl_theme');
+            const light = m === 'light' || (m === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+            document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        } catch (e) { /* 기본 다크 */ }
+    </script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav" id="nav" lang="en">
+    <div class="wrap nav-in">
+        <a class="logo" href="index.html" aria-label="PITL home"><b class="grad-text">PITL</b><i></i></a>
+        <nav class="nav-links" aria-label="Main menu">
+            <a href="index.html#how">How it works</a>
+            <a href="index.html#docs">Documents</a>
+            <a href="index.html#features">Features</a>
+            <a href="samples.html" aria-current="page">Sample Report</a>
+            <a href="demo.html">Demo</a>
+            <a href="index.html#faq">FAQ</a>
+        </nav>
+        <div class="nav-cta">
+            <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+            <a class="icon-btn" href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero sample-hero">
+        <div class="wrap">
+            <span class="eyebrow"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Sample Report</span>
+            <h1>스마트폰 앱 존속 여부 전망</h1>
+            <p class="lead">PITL이 한 줄 아이디어에서 만들어 낸 실제 출력물입니다. 9개 기획 문서가 담긴 <strong>HTML 기획서</strong>와 발표용 <strong>HTML 슬라이드</strong>를 바로 전환해 살펴보세요.</p>
+
+            <div class="sample-cards" role="tablist" aria-label="샘플 리포트 형식 선택">
+                <button type="button" class="sample-card active" role="tab" aria-selected="true" data-sample="report" data-src="samples/smartphone-apps-report.html" data-url="smartphone-apps-report.html">
+                    <span class="sc-ic"><i class="fa-regular fa-file-code"></i></span>
+                    <span class="sc-body">
+                        <b>PITL 기획서 <span class="sc-badge">HTML Page</span></b>
+                        <small>1-Pager · 3C · SWOT · STP · MECE · PRD · 와이어프레임 · 프로토타입 · QA 감사 전체 문서</small>
+                    </span>
+                </button>
+                <button type="button" class="sample-card" role="tab" aria-selected="false" data-sample="slides" data-src="samples/smartphone-apps-slides.html" data-url="smartphone-apps-slides.html">
+                    <span class="sc-ic"><i class="fa-solid fa-display"></i></span>
+                    <span class="sc-body">
+                        <b>PITL 슬라이드 <span class="sc-badge">HTML Slides</span></b>
+                        <small>핵심 요약·시장 분석·전략·프로토타입을 발표용 덱으로 재구성한 인터랙티브 슬라이드</small>
+                    </span>
+                </button>
+            </div>
+
+            <div class="sample-actions">
+                <a class="btn btn-primary btn-sm" id="sample-open-new" href="samples/smartphone-apps-report.html" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>새 탭에서 전체 화면으로 열기
+                </a>
+                <a class="btn btn-ghost btn-sm" href="demo.html">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>데모에서 다른 예시 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sample-viewer-sec">
+        <div class="wrap">
+            <div class="shot sample-shot">
+                <div class="shot-bar"><i></i><i></i><i></i><span id="sample-bar-url">smartphone-apps-report.html</span></div>
+                <iframe class="sample-frame" id="sample-frame" src="samples/smartphone-apps-report.html" title="스마트폰 앱 존속 여부 전망 샘플 리포트"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <div class="foot">
+            <div>
+                <a class="logo" href="index.html"><b class="grad-text">PITL</b><i></i></a>
+                <p>아이디어 한 줄에서 9개 기획 문서까지. 중간에 사람이 검토하는 로컬 기획 도구.</p>
+            </div>
+            <div class="foot-cols">
+                <div>
+                    <h4>제품</h4>
+                    <a href="index.html#how">작동 방식</a>
+                    <a href="index.html#docs">기획 문서</a>
+                    <a href="index.html#features">기능</a>
+                    <a href="samples.html">Sample Report</a>
+                    <a href="demo.html">Demo</a>
+                </div>
+                <div>
+                    <h4>시작하기</h4>
+                    <a href="download.html">다운로드</a>
+                    <a href="https://github.com/drbrookskim/pitl#readme" target="_blank" rel="noopener">README</a>
+                    <a href="index.html#faq">FAQ</a>
+                    <a href="https://github.com/drbrookskim/pitl" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">© 2026 PITL · <a href="https://github.com/drbrookskim/pitl/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></div>
+    </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+    const cards = document.querySelectorAll('.sample-card[data-src]');
+    const frame = document.getElementById('sample-frame');
+    const barUrl = document.getElementById('sample-bar-url');
+    const openNew = document.getElementById('sample-open-new');
+    function selectSample(card) {
+        const src = card.dataset.src;
+        const url = card.dataset.url;
+        cards.forEach(c => {
+            const active = c === card;
+            c.classList.toggle('active', active);
+            c.setAttribute('aria-selected', String(active));
+        });
+        if (frame && frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+        if (barUrl) barUrl.textContent = url;
+        if (openNew) openNew.href = src;
+    }
+    cards.forEach(c => c.addEventListener('click', () => selectSample(c)));
+    if (location.hash === '#slides') {
+        const slidesCard = document.querySelector('.sample-card[data-sample="slides"]');
+        if (slidesCard) selectSample(slidesCard);
+    }
+})();
+</script>
+</body>
+</html>

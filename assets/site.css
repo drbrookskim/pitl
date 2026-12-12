@@ -298,3 +298,22 @@ h2 { font-family: 'Instrument Serif', 'Noto Sans KR', Georgia, serif; }
 .logo b { font-weight: 400; }
 .note a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
 .tabs [role="tab"] .fa-github { margin-right: 4px; }
+
+/* ── Sample Report page ── */
+.sample-hero { padding-bottom: 36px; }
+.sample-hero h1 { font-size: clamp(32px, 5vw, 56px) !important; }
+.sample-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 880px; margin: 32px auto 0; text-align: left; }
+.sample-card { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: border-color .18s, transform .18s, box-shadow .18s; font-family: inherit; }
+.sample-card:hover { border-color: rgba(var(--accent-rgb), .5); transform: translateY(-2px); }
+.sample-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .18), var(--shadow); }
+.sample-card .sc-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(var(--accent-rgb), .12); color: var(--accent); font-size: 18px; }
+.sample-card.active .sc-ic { background: var(--grad); color: #fff; }
+.sample-card .sc-body b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 700 16px/1.35 'Instrument Sans', 'Noto Sans KR', sans-serif; }
+.sample-card .sc-badge { font: 600 10.5px/1 'Fira Code', monospace; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-3); }
+.sample-card.active .sc-badge { border-color: rgba(var(--accent-rgb), .4); color: var(--accent); }
+.sample-card .sc-body small { display: block; margin-top: 5px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
+.sample-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.sample-viewer-sec { padding: 0 0 clamp(56px, 8vw, 96px); }
+.sample-shot { margin-top: 0; border-bottom: 1px solid var(--line); border-radius: 18px; width: 100%; }
+.sample-frame { width: 100%; height: min(78vh, 860px); min-height: 540px; border: 0; display: block; background: var(--bg); }
+@media (max-width: 760px) { .sample-cards { grid-template-columns: 1fr; } .sample-frame { height: 70vh; min-height: 440px; } }

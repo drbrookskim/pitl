@@ -8,7 +8,9 @@ on:
       - 'index.html'
       - 'download.html'
       - 'demo.html'
+      - 'samples.html'
       - 'assets/**'
+      - 'samples/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -40,8 +42,8 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         run: |
           mkdir -p dist
-          cp index.html download.html demo.html dist/
-          cp -r assets dist/
+          cp index.html download.html demo.html samples.html dist/
+          cp -r assets samples dist/
 
       - name: Deploy to Cloudflare Pages (pitls)
         if: steps.check.outputs.ready == 'true'
