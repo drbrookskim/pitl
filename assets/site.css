@@ -98,26 +98,55 @@ section { padding: clamp(72px, 10vw, 120px) 0; }
 .step .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font: 500 12.5px 'Fira Code', monospace; color: var(--text-2); padding: 6px 10px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); }
 .step.gate { border-color: color-mix(in srgb, var(--amber) 45%, transparent); }
 .step.gate .num { color: var(--amber); }
-.how-diagram { position: relative; margin-top: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); overflow: hidden; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.how-diagram { position: relative; container-type: inline-size; margin-top: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); overflow: hidden; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
 .how-diagram:hover { transform: translateY(-2px); border-color: rgba(var(--accent-rgb), .35); box-shadow: 0 24px 60px rgba(var(--accent-rgb), .16); }
 .how-diagram img { width: 100%; height: auto; }
 .how-diagram .diagram-light { display: none; }
 :root[data-theme="light"] .how-diagram .diagram-dark { display: none; }
 :root[data-theme="light"] .how-diagram .diagram-light { display: block; }
 .how-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.how-overlay .gate-halo { transform-origin: 715px 400px; animation: gatePulse 3.2s ease-in-out infinite; }
-.how-overlay .gate-ring { transform-origin: 715px 400px; animation: gateRing 3.2s ease-out infinite; }
-.how-overlay .flow-line { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 18; opacity: .55; animation: flowDash 2.4s linear infinite; }
+.how-overlay .gate-halo { transform-origin: 715px 400px; animation: gatePulse 3.2s ease-in-out infinite; transition: opacity .35s ease; }
+.how-overlay .gate-ring { transform-origin: 715px 400px; animation: gateRing 3.2s ease-out infinite; transition: opacity .35s ease; }
+.how-overlay .gate-dim { fill: #12192C; opacity: 0; transition: opacity .35s ease; }
+:root[data-theme="light"] .how-overlay .gate-dim { fill: #EDF1F4; }
+.how-overlay .flow-line { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 18; opacity: .55; animation: flowDash 2.4s linear infinite; transition: opacity .35s ease; }
 .how-overlay .flow-line.phase1 { stroke: #34D399; }
 .how-overlay .flow-line.phase2 { stroke: #8B6CFF; animation-duration: 2.2s; }
 .how-overlay .flow-line.gate-exp { stroke: #F5B544; animation-duration: 2.6s; }
+.how-overlay .flow-line.bypass { stroke: #8B6CFF; opacity: 0; animation-duration: 1.8s; }
+.how-overlay .bypass-dot { opacity: 0; transition: opacity .35s ease; }
+.how-diagram.mid-review-off .gate-halo,
+.how-diagram.mid-review-off .gate-ring,
+.how-diagram.mid-review-off .flow-line.gate-exp,
+.how-diagram.mid-review-off .gate-exp-dot { opacity: 0; animation-play-state: paused; }
+.how-diagram.mid-review-off .gate-dim { opacity: .72; }
+.how-diagram.mid-review-off .flow-line.bypass { opacity: .82; }
+.how-diagram.mid-review-off .bypass-dot { opacity: 1; }
 :root[data-theme="light"] .how-overlay .flow-line { opacity: .45; }
+:root[data-theme="light"] .how-diagram.mid-review-off .flow-line.bypass { opacity: .75; }
+
+/* ── Mid-Review ON/OFF interactive toggle ── */
+.mid-review-btn { position: absolute; left: 10.6%; top: 78.2%; width: 8.6%; height: 11.4%; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6%; transition: transform .18s ease, box-shadow .25s ease; }
+.mid-review-btn::after { content: ''; position: absolute; left: 18%; top: 8%; width: 64%; height: 50%; border-radius: 999px; box-shadow: 0 0 0 0 rgba(52, 211, 153, .5); animation: mrPulse 2.4s ease-out infinite; pointer-events: none; }
+.mid-review-btn:hover { transform: scale(1.04); }
+.mid-review-btn .mr-track, .mid-review-btn .mr-label { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.mid-review-btn[aria-pressed="false"] { background: linear-gradient(135deg, #12192C 0%, #1A1F33 100%); }
+.mid-review-btn[aria-pressed="false"]::after { animation: none; box-shadow: none; }
+:root[data-theme="light"] .mid-review-btn[aria-pressed="false"] { background: linear-gradient(135deg, #F6FAFB 0%, #EDF1F4 100%); }
+.mid-review-btn[aria-pressed="false"] .mr-track,
+.mid-review-btn[aria-pressed="false"] .mr-label { opacity: 1; }
+.mid-review-btn .mr-track { position: relative; margin-top: 12%; width: 58%; height: 42%; border-radius: 999px; background: rgba(148, 163, 184, .28); border: 1.5px solid rgba(148, 163, 184, .55); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .25); display: flex; align-items: center; padding: 3%; }
+:root[data-theme="light"] .mid-review-btn .mr-track { background: #CBD5E1; border-color: #94A3B8; box-shadow: inset 0 1px 2px rgba(15, 23, 42, .14); }
+.mid-review-btn .mr-knob { height: 84%; aspect-ratio: 1; border-radius: 50%; background: #F8FAFC; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.mid-review-btn .mr-label { font: 600 clamp(7px, 1.02cqw, 13px)/1 'Instrument Sans', system-ui, sans-serif; color: rgba(240, 238, 233, .75); white-space: nowrap; letter-spacing: -.01em; }
+:root[data-theme="light"] .mid-review-btn .mr-label { color: #334155; }
+@keyframes mrPulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .45); } 70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
 @keyframes gatePulse { 0%, 100% { transform: scale(.92); opacity: .7; } 50% { transform: scale(1.12); opacity: 1; } }
 @keyframes gateRing { 0% { transform: scale(.75); opacity: .65; } 100% { transform: scale(1.55); opacity: 0; } }
 @keyframes flowDash { to { stroke-dashoffset: -56; } }
 @media (prefers-reduced-motion: reduce) {
-    .how-diagram { transition: none; }
-    .how-overlay .gate-halo, .how-overlay .gate-ring, .how-overlay .flow-line { animation: none; }
+    .how-diagram, .mid-review-btn { transition: none; }
+    .how-overlay .gate-halo, .how-overlay .gate-ring, .how-overlay .flow-line, .mid-review-btn::after { animation: none; }
     .how-overlay .flow-dot { display: none; }
 }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }

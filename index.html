@@ -128,16 +128,19 @@
                         <path id="flow-phase1" d="M 185 375 L 250 425 L 245 550 L 355 625 L 495 515 L 395 445 L 495 380 L 590 315 L 715 400"/>
                         <path id="flow-phase2" d="M 715 400 L 895 310 L 1000 390 L 1105 325 L 1205 420 L 1125 480 L 1165 565"/>
                         <path id="flow-gate-export" d="M 715 400 L 890 465 L 950 450 L 1075 535"/>
+                        <path id="flow-bypass" d="M 590 315 C 690 255, 795 255, 895 310"/>
                     </defs>
 
-                    <!-- Mid-Review Gate pulsing halo -->
+                    <!-- Mid-Review Gate pulsing halo & bypass dim -->
                     <circle class="gate-halo" cx="715" cy="400" r="88" fill="url(#gateGlow)"/>
                     <circle class="gate-ring" cx="715" cy="400" r="54" stroke="#F5B544" stroke-width="1.8" stroke-opacity="0.45"/>
+                    <polygon class="gate-dim" points="715,316 842,400 715,484 588,400"/>
 
                     <!-- Animated dashed flow lines -->
                     <use href="#flow-phase1" class="flow-line phase1"/>
                     <use href="#flow-phase2" class="flow-line phase2"/>
                     <use href="#flow-gate-export" class="flow-line gate-exp"/>
+                    <use href="#flow-bypass" class="flow-line bypass"/>
 
                     <!-- Traveling signal dots -->
                     <circle r="5" fill="#34D399" filter="url(#dotBlur)" class="flow-dot">
@@ -155,12 +158,21 @@
                             <mpath href="#flow-phase2"/>
                         </animateMotion>
                     </circle>
-                    <circle r="4.5" fill="#F5B544" filter="url(#dotBlur)" class="flow-dot">
+                    <circle r="4.5" fill="#F5B544" filter="url(#dotBlur)" class="flow-dot gate-exp-dot">
                         <animateMotion dur="3.8s" begin="0.6s" repeatCount="indefinite" rotate="auto">
                             <mpath href="#flow-gate-export"/>
                         </animateMotion>
                     </circle>
+                    <circle r="4.5" fill="#8B6CFF" filter="url(#dotBlur)" class="flow-dot bypass-dot">
+                        <animateMotion dur="2.2s" repeatCount="indefinite" rotate="auto">
+                            <mpath href="#flow-bypass"/>
+                        </animateMotion>
+                    </circle>
                 </svg>
+                <button type="button" class="mid-review-btn" id="mid-review-btn" aria-pressed="true" aria-label="Mid-Review ON/OFF 전환" title="클릭하여 Mid-Review ON/OFF 전환">
+                    <span class="mr-track" aria-hidden="true"><span class="mr-knob"></span></span>
+                    <span class="mr-label" aria-hidden="true">Mid-Review OFF</span>
+                </button>
             </div>
         </div>
     </section>

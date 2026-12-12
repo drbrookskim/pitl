@@ -59,6 +59,15 @@
     });
     syncThemeIcon();
 
+    // ── Mid-Review ON/OFF 다이어그램 토글 ──
+    const midReviewBtn = document.getElementById('mid-review-btn');
+    const howDiagram = midReviewBtn?.closest('.how-diagram');
+    midReviewBtn?.addEventListener('click', () => {
+        const on = midReviewBtn.getAttribute('aria-pressed') !== 'true';
+        midReviewBtn.setAttribute('aria-pressed', String(on));
+        howDiagram?.classList.toggle('mid-review-off', !on);
+    });
+
     // ── 스크롤하면 내비게이션에 경계선 ──
     const nav = document.getElementById('nav');
     if (nav) {
