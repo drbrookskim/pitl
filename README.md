@@ -11,6 +11,16 @@
 - **기타 로컬 AI CLI 연동 가능**: 로컬호스트(`localhost:7878`) 서버 구조이므로 `claude -p` 외에도 **Codex CLI**(`codex`)나 **Gemini / AGY(Antigravity)** 방식의 로컬 CLI·에이전트로도 엔진을 연결해 사용할 수 있습니다.
 - git. 코드를 처음 받을 때만 필요합니다.
 
+## 한 줄로 바로 실행 (`npx`)
+
+별도로 저장소를 받지 않고 터미널에서 한 줄로 바로 실행하고 브라우저(`http://localhost:7878`)를 열 수 있습니다.
+
+```bash
+npx github:drbrookskim/pitl
+```
+
+> 브라우저를 자동으로 열지 않으려면 `npx github:drbrookskim/pitl --no-open`을 쓰세요.
+
 ## 빠른 실행 (더블클릭)
 
 | OS | 파일 | 실행 방법 |
@@ -20,7 +30,7 @@
 
 두 스크립트는 아래 순서로 같은 일을 합니다.
 
-1. Node.js, npm, `claude`가 설치돼 있는지 확인합니다.
+1. Node.js, npm과 로컬 AI CLI(`claude` / `codex` / `gemini` 중 하나)가 설치돼 있는지 확인합니다.
 2. 스크립트가 저장소 폴더 안에 있으면 그 폴더를 씁니다. 스크립트만 따로 받았다면 옆에 `pitl` 폴더를 만들어 코드를 받습니다.
 3. 첫 실행 때만 `npm install`로 패키지를 설치합니다.
 4. `.env`가 없으면 `.env.example`을 복사해 만듭니다.

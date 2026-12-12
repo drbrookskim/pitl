@@ -16,7 +16,11 @@ set "HERE=%~dp0"
 rem 1. Check required tools
 where node >nul 2>&1 || (echo [ERROR] Node.js is not installed. Install it from https://nodejs.org & goto :fail)
 where npm  >nul 2>&1 || (echo [ERROR] npm was not found. Reinstall Node.js. & goto :fail)
-where claude >nul 2>&1 || echo [WARN] claude CLI not found. Plan generation needs a logged-in "claude".
+set "HAS_CLI="
+where claude >nul 2>&1 && set "HAS_CLI=1"
+where codex  >nul 2>&1 && set "HAS_CLI=1"
+where gemini >nul 2>&1 && set "HAS_CLI=1"
+if not defined HAS_CLI echo [WARN] No local AI CLI (claude / codex / gemini) found. Plan generation needs at least one logged-in CLI.
 
 rem 2. Pick the project folder (clone it if missing)
 if exist "%HERE%server.js" (

@@ -24,7 +24,9 @@ fail() {
 # 1. 필요한 도구 확인
 command -v node >/dev/null || fail "Node.js가 없습니다. https://nodejs.org 에서 설치하세요."
 command -v npm  >/dev/null || fail "npm이 없습니다. Node.js를 다시 설치하세요."
-command -v claude >/dev/null || echo "⚠️  claude CLI를 찾지 못했습니다. 기획 생성에는 로그인된 claude가 필요합니다."
+if ! command -v claude >/dev/null && ! command -v codex >/dev/null && ! command -v gemini >/dev/null; then
+  echo "⚠️  로컬 AI CLI(claude / codex / gemini)를 찾지 못했습니다. 기획 생성에는 로그인된 CLI가 하나 이상 필요합니다."
+fi
 
 # 2. 프로젝트 폴더 정하기 (없으면 받기)
 if [ -f "$HERE/server.js" ]; then

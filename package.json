@@ -4,6 +4,9 @@
   "license": "MIT",
   "description": "Fully functional PITL Product Planning Automation Workspace",
   "main": "server.js",
+  "bin": {
+    "pitl": "./bin/pitl.js"
+  },
   "type": "module",
   "scripts": {
     "start": "node server.js"
